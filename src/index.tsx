@@ -17,8 +17,8 @@ app.get('/', (c) => {
           <span></span><span></span>
         </button>
         <nav id="primary-navigation" class="primary-navigation" aria-label="주요 메뉴">
-          <a href="#features">멤버 혜택</a>
-          <a href="#gym">GYM 파트너</a>
+          <a href="#features">회원용</a>
+          <a href="#gym">운영자용</a>
           <a href="#faq">자주 묻는 질문</a>
           <a class="nav-cta" href="#contact">도입 문의 <span aria-hidden="true">↗</span></a>
         </nav>
@@ -54,30 +54,29 @@ app.get('/', (c) => {
         </section>
 
         <section id="features" class="features section-wrap" aria-labelledby="features-title">
-          <div class="section-heading"><div><p class="section-kicker">MADE FOR YOUR EVERY REP</p><h2 id="features-title">더 똑똑하게,<br /><span>더 나답게.</span></h2></div><p class="section-note">운동의 시작부터 마지막 한 세트까지.<br />목표에 도달하는 과정을 함께합니다.</p></div>
-          <div class="feature-grid">
-            <article class="feature-card feature-card-tall">
-              <div class="feature-visual visual-record"><span class="visual-label">01 / PROGRESS</span><div class="chart-panel"><div class="chart-title">벤치프레스 <small>최근 8주</small></div><div class="chart-value">60 <small>kg</small><span>+12.5%</span></div><svg viewBox="0 0 300 96" role="img" aria-label="8주간 벤치프레스 기록 상승 그래프"><path class="chart-fill" d="M0 80 C35 78 37 60 73 64 S112 46 145 52 S181 30 211 38 S255 12 300 8 V96 H0Z"/><path class="chart-line" d="M0 80 C35 78 37 60 73 64 S112 46 145 52 S181 30 211 38 S255 12 300 8"/></svg><div class="chart-weeks"><span>1주</span><span>2주</span><span>4주</span><span>6주</span><span>8주</span></div></div></div>
-              <div class="feature-copy"><span class="feature-number">01</span><h3>성장이 보이는<br />운동 기록</h3><p>무게, 횟수, 세트까지 간편하게. 쌓이는 기록이 다음 목표를 알려줘요.</p><a href="#contact" aria-label="운동 기록 더 알아보기">↗</a></div>
+          <div class="section-heading"><div><p class="section-kicker">FOR GYM MEMBERS · 회원용 서비스</p><h2 id="features-title">기록은 더 쉽게,<br /><span>운동은 더 나답게.</span></h2></div><p class="section-note">운동을 이어가는 회원을 위한 앱.<br />기록·루틴·기구 가이드를 한곳에서.</p></div>
+          <div class="member-showcase-grid">
+            <article class="member-showcase-card">
+              <div class="member-screenshot-frame"><span class="screenshot-tag">01 / TODAY'S WORKOUT</span><img src="/static/screenshots/member-workout-home.png" alt="오늘의 3분할 운동 루틴과 세트 구성을 보여주는 앱 홈 화면" loading="lazy" decoding="async" /></div>
+              <div class="member-showcase-copy"><span class="feature-number">01</span><h3>오늘 할 운동이<br />한눈에 보여요</h3><p>내 루틴과 운동 순서를 확인하고 망설임 없이 첫 세트를 시작하세요.</p></div>
             </article>
-            <article class="feature-card">
-              <div class="feature-visual visual-routine"><span class="visual-label">02 / YOUR ROUTINE</span><div class="routine-list"><div class="routine-head"><span>MONDAY · PUSH</span><b>오늘의 루틴</b></div><div><i>01</i><span>체스트 프레스</span><b>4 × 10</b></div><div><i>02</i><span>인클라인 덤벨 프레스</span><b>3 × 12</b></div><div><i>03</i><span>케이블 플라이</span><b>3 × 12</b></div><div class="routine-foot"><span>루틴 완성도</span><b>3 / 5</b></div></div></div>
-              <div class="feature-copy"><span class="feature-number">02</span><h3>내 목표에 맞춘<br />나만의 루틴</h3><p>일정과 컨디션에 맞춰 운동 계획을 만들고 꾸준히 이어가세요.</p><a href="#contact" aria-label="나만의 루틴 더 알아보기">↗</a></div>
+            <article class="member-showcase-card">
+              <div class="member-screenshot-frame"><span class="screenshot-tag">02 / TRAINING DIARY</span><img src="/static/screenshots/member-training-diary.png" alt="주간 운동 볼륨과 종목별 기록을 확인하는 운동 다이어리 화면" loading="lazy" decoding="async" /></div>
+              <div class="member-showcase-copy"><span class="feature-number">02</span><h3>쌓이는 기록이<br />성장의 기준이 되도록</h3><p>운동별 무게와 세트를 기록하고 점진적 과부하를 꾸준히 확인해요.</p></div>
             </article>
-            <article class="feature-card">
-              <div class="feature-visual visual-coach"><span class="visual-label">03 / AI COACH</span><div class="coach-orbit"><span class="orbit-ring"></span><span class="orbit-core">AI</span><span class="orbit-node node-one">+2.5kg</span><span class="orbit-node node-two">회복 ↑</span><span class="orbit-node node-three">꾸준함</span></div><p class="coach-quote">“이번 주 페이스가 좋아요.<br /><b>다음 세트는 2.5kg 올려볼까요?</b>”</p></div>
-              <div class="feature-copy"><span class="feature-number">03</span><h3>데이터로 코칭하는<br />AI 피드백</h3><p>운동 패턴을 분석해 지금 내게 필요한 다음 스텝을 제안해요.</p><a href="#contact" aria-label="AI 코칭 더 알아보기">↗</a></div>
+            <article class="member-showcase-card">
+              <div class="member-screenshot-frame"><span class="screenshot-tag">03 / GYM-SPECIFIC GUIDE</span><img src="/static/screenshots/member-equipment-list.png" alt="실제 GYM 기구별 사용 여부와 대기 시간을 확인하는 화면" loading="lazy" decoding="async" /></div>
+              <div class="member-showcase-copy"><span class="feature-number">03</span><h3>내 GYM 기구에 맞춘<br />운동 가이드</h3><p>우리 센터에 있는 기구의 사용법과 이용 현황을 바로 확인하세요.</p></div>
             </article>
           </div>
         </section>
 
         <section class="gym-map" aria-labelledby="map-title">
           <div class="map-grid-bg" aria-hidden="true"></div>
-          <div class="map-content"><p class="section-kicker">YOUR GYM, IN REAL TIME</p><h2 id="map-title">기다림은 줄이고,<br />운동의 흐름은 <span>이어가고.</span></h2><p>내 GYM의 실시간 혼잡도와 기구별 대기 현황을 한눈에. 비어 있는 대체 기구와 다음 이동 경로까지 똑똑하게 안내해요.</p><a class="button button-dark" href="#contact">스마트한 운동 경험 보기 <span aria-hidden="true">↗</span></a><div class="map-points"><div><b>01</b><span>실시간 기구 현황</span></div><div><b>02</b><span>대기 인원 & 시간</span></div><div><b>03</b><span>대체 운동 & 동선</span></div></div></div>
-          <div class="map-demo" aria-label="체육관 실시간 미니맵 예시">
-            <div class="map-demo-head"><div><span class="mini-dot"></span> STUDIO GYM <small>실시간 현황</small></div><span class="map-menu">···</span></div>
-            <div class="gym-floor"><div class="floor-label">2F · FREE WEIGHT</div><div class="zone zone-cardio"><small>CARDIO</small><span class="machine machine-free">러닝머신</span><span class="machine machine-free">사이클</span></div><div class="zone zone-weights"><small>FREE WEIGHT</small><span class="machine machine-busy">스미스 머신 <b>대기 2명</b></span><span class="machine machine-open">벤치프레스 <b>사용 가능</b></span><span class="machine machine-free">덤벨 존</span></div><div class="zone zone-cable"><small>MACHINE</small><span class="machine machine-busy">케이블 <b>대기 1명</b></span><span class="machine machine-open">레그 프레스 <b>사용 가능</b></span></div><svg class="route-line" viewBox="0 0 420 250" aria-hidden="true"><path d="M85 210 C110 190 140 200 164 165 S220 132 258 146 S300 118 330 80"/><circle cx="85" cy="210" r="5"/><circle cx="330" cy="80" r="5"/></svg><span class="you-pin">YOU ARE HERE</span></div>
-            <div class="map-demo-foot"><span><i class="key-free"></i> 여유</span><span><i class="key-open"></i> 사용 가능</span><span><i class="key-busy"></i> 대기 중</span><b>최적 동선 <em>3분</em></b></div>
+          <div class="map-content"><p class="section-kicker">MEMBER BENEFIT · GYM NOW</p><h2 id="map-title">기다림은 줄이고,<br />운동의 흐름은 <span>이어가고.</span></h2><p>센터 혼잡도부터 부위별 대기 현황까지 한눈에. 기구가 붐비면 바로 쓸 수 있는 대체 운동과 다음 이동 경로를 확인해요.</p><div class="map-points"><div><b>01</b><span>센터 혼잡도</span></div><div><b>02</b><span>기구별 대기</span></div><div><b>03</b><span>대체 운동</span></div></div></div>
+          <div class="member-live-screens" aria-label="실제 앱의 GYM 혼잡도와 운동 동선 화면">
+            <figure class="live-screen-main"><img src="/static/screenshots/member-gym-traffic.png" alt="GYM NOW 화면에서 부위별 혼잡도와 사용 중인 기구 현황을 확인하는 모습" loading="lazy" decoding="async" /><figcaption>GYM NOW · 부위별 실시간 혼잡도</figcaption></figure>
+            <div class="live-screen-stack"><figure><img src="/static/screenshots/member-zones.png" alt="센터 내 운동 구역별 이용 수와 대기 인원을 보여주는 화면" loading="lazy" decoding="async" /><figcaption>운동 구역별 이용 상황</figcaption></figure><figure><img src="/static/screenshots/member-equipment-list.png" alt="벤치프레스 등 기구별 대기 인원과 바로 사용 가능한 대체 기구 목록" loading="lazy" decoding="async" /><figcaption>기구 대기 및 대체 운동</figcaption></figure></div>
           </div>
           <span class="map-side-note">LESS WAITING. MORE LIFTING.</span>
         </section>
@@ -88,9 +87,14 @@ app.get('/', (c) => {
         </section>
 
         <section id="gym" class="gym-section" aria-labelledby="gym-title">
-          <div class="gym-photo"></div><div class="gym-overlay"></div>
-          <div class="gym-copy"><p class="section-kicker">FOR GYM OWNERS</p><h2 id="gym-title">회원의 만족이<br />GYM의 <span>성장</span>이 되도록.</h2><p>출결·회원 관리부터 앱 내 회원권 결제까지. 실제 이용 데이터와 리뷰로 회원이 사랑하는 GYM을 만들어보세요.</p><a class="button button-lime" href="#contact">파트너십 문의하기 <span aria-hidden="true">↗</span></a></div>
-          <div class="gym-benefits"><div><span>01</span><b>한곳에서 관리</b><small>회원 · 출결 · 회원권</small></div><div><span>02</span><b>데이터로 발견</b><small>기구별 이용 · 리뷰 분석</small></div><div><span>03</span><b>더 나은 투자</b><small>회원이 원하는 공간</small></div></div>
+          <div class="gym-owner-intro"><p class="section-kicker">FOR GYM OWNERS · GYM 운영자용 서비스</p><h2 id="gym-title">운영은 더 간편하게,<br />성장은 <span>데이터답게.</span></h2><p>회원 관리부터 회원권 매출, 기구별 이용 분석까지. 감이 아니라 실제 회원의 이용 데이터로 더 나은 GYM을 운영하세요.</p><a class="button button-lime" href="#contact">파트너십 문의하기 <span aria-hidden="true">↗</span></a></div>
+          <div class="gym-owner-gallery" aria-label="GYM 운영자용 관리 화면">
+            <figure class="owner-shot owner-shot-dashboard"><img src="/static/screenshots/gym-ops-dashboard.png" alt="실시간 입장 인원, 기구 가동률, Plan B 전환과 이탈 위기 회원을 확인하는 운영 현황 대시보드" loading="lazy" decoding="async" /><figcaption><span>01 / OPERATIONS</span><b>한눈에 보는 운영 현황</b></figcaption></figure>
+            <figure class="owner-shot"><img src="/static/screenshots/gym-member-management.png" alt="회원 상태와 출석, 만료일, 결제를 관리하는 회원 관리 화면" loading="lazy" decoding="async" /><figcaption><span>02 / MEMBERS</span><b>회원 · 출결 관리</b></figcaption></figure>
+            <figure class="owner-shot"><img src="/static/screenshots/gym-membership-sales.png" alt="회원권 상품과 매출, 결제 상태를 관리하는 화면" loading="lazy" decoding="async" /><figcaption><span>03 / MEMBERSHIP</span><b>회원권 · 매출 관리</b></figcaption></figure>
+            <figure class="owner-shot owner-shot-equipment"><img src="/static/screenshots/gym-equipment-management.png" alt="기구별 사용 상태와 대기 인원, 운동 가이드 영상을 관리하는 화면" loading="lazy" decoding="async" /><figcaption><span>04 / EQUIPMENT INSIGHTS</span><b>기구별 이용 데이터</b></figcaption></figure>
+          </div>
+          <div class="gym-benefits"><div><span>01</span><b>운영 현황을 한눈에</b><small>입장 · 출결 · 이용 상태</small></div><div><span>02</span><b>회원의 목소리를 데이터로</b><small>기구별 이용 · 리뷰 분석</small></div><div><span>03</span><b>더 나은 투자 결정</b><small>회원이 원하는 공간</small></div></div>
           <div class="gym-bottom-note">BETTER GYM. BETTER COMMUNITY.</div>
         </section>
 
