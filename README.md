@@ -1,21 +1,33 @@
-```txt
-npm install
-npm run dev
-```
+# KEEP SWEATING
 
-```txt
-npm run deploy
-```
+## 프로젝트 개요
+내 GYM의 기구와 공간에 최적화된 운동 경험을 소개하는 피트니스 앱 랜딩 페이지입니다. 회원에게는 무료 프리미엄 운동 기능을, GYM에는 회원 관리와 데이터 기반 운영 경험을 전달합니다.
 
-[For generating/synchronizing types based on your Worker configuration run](https://developers.cloudflare.com/workers/wrangler/commands/#types):
+## 구현된 기능
+- 모바일 반응형 한국어 랜딩 페이지
+- 운동 기록, 개인 루틴, AI 피드백 소개
+- GYM 실시간 혼잡도 및 미니맵 시각화
+- GYM 파트너 소개, 도입 문의 CTA, FAQ 아코디언
+- 모바일 네비게이션 메뉴 및 섹션 이동
 
-```txt
-npm run cf-typegen
-```
+## 주요 경로
+- `/` — KEEP SWEATING 서비스 소개
+- `/#features` — 회원 기능
+- `/#gym` — GYM 파트너 기능
+- `/#faq` — 자주 묻는 질문
+- `/#contact` — 도입 문의
+- `/static/style.css`, `/static/app.js` — 정적 스타일 및 인터랙션 파일
 
-Pass the `CloudflareBindings` as generics when instantiation `Hono`:
+## 데이터 및 서비스 구조
+현재 버전은 제품 소개용 정적 랜딩 페이지이며 사용자 데이터 저장이나 API 연동은 없습니다. Cloudflare Pages의 Hono 런타임을 사용합니다.
 
-```ts
-// src/index.ts
-const app = new Hono<{ Bindings: CloudflareBindings }>()
-```
+## 배포 및 개발
+- 기술: Hono, TypeScript, Vite, Cloudflare Pages
+- 로컬 빌드: `npm run build`
+- 로컬 개발: `npm run dev`
+- 프로덕션 배포: 아직 배포되지 않음
+
+## 다음 단계
+- 실제 앱 다운로드 링크와 파트너 GYM 검색 기능 연동
+- 운영 문의 폼 및 문의 처리 API 연결
+- 실제 서비스 스크린샷과 기능별 영상 콘텐츠 추가
