@@ -11,7 +11,7 @@ export const renderer = jsxRenderer(({ children }) => {
         <title data-i18n="meta.title">KEEP SWEATING — Train smarter. Move better.</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="/static/style.css" rel="stylesheet" />
+        <link href="/static/style.css?v=20261207-3" rel="stylesheet" />
       </head>
       <body>{children}</body>
     </html>

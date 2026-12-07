@@ -137,60 +137,113 @@ const copy = {
   'footer.top': ['BACK TO TOP ↑', '返回顶部 ↑', 'VOLVER ARRIBA ↑', 'VOLTAR AO TOPO ↑', 'ZURÜCK NACH OBEN ↑', 'RETOUR EN HAUT ↑', 'BACK TO TOP ↑', 'トップへ戻る ↑']
 }
 
-const languageSelect = document.querySelector('#language-select')
+const languagePicker = document.querySelector('#language-picker')
+const languageTrigger = document.querySelector('#language-trigger')
+const languageMenu = document.querySelector('#language-menu')
+const languageCurrent = document.querySelector('#language-current')
+const languageOptions = [...document.querySelectorAll('[data-language-option]')]
 const menuButton = document.querySelector('.menu-toggle')
 const navigation = document.querySelector('.primary-navigation')
 let currentLanguage = 'en'
+const languageCodes = { en: 'EN', zh: 'ZH', es: 'ES', pt: 'PT', de: 'DE', fr: 'FR', ko: 'KO', ja: 'JA' }
+const languageNames = { en: 'English', zh: '中文', es: 'Español', pt: 'Português', de: 'Deutsch', fr: 'Français', ko: '한국어', ja: '日本語' }
 
-function translatePage(language) {
-  const languageIndex = languageIndexes[language] ?? 0
-  currentLanguage = language
-  document.documentElement.lang = languageTags[language] ?? 'en'
+function closeLanguageMenu(returnFocus = false) {
+  if (!languageMenu || !languageTrigger) return
+  languageMenu.hidden = true
+  languageTrigger.setAttribute('aria-expanded', 'false')
+  if (returnFocus) languageTrigger.focus()
+}
+
+function setLanguage(language) {
+  const selectedLanguage = language in languageIndexes ? language : 'en'
+  const languageIndex = languageIndexes[selectedLanguage]
+  currentLanguage = selectedLanguage
+  document.documentElement.lang = languageTags[selectedLanguage]
 
   document.querySelectorAll('[data-i18n]').forEach((element) => {
     const value = copy[element.dataset.i18n]?.[languageIndex]
-    if (value) element.textContent = value
+    if (value !== undefined) element.textContent = value
   })
 
   document.querySelectorAll('[data-i18n-aria]').forEach((element) => {
     const value = copy[element.dataset.i18nAria]?.[languageIndex]
-    if (!value) return
+    if (value === undefined) return
     if (element.tagName === 'IMG') element.alt = value
     else element.setAttribute('aria-label', value)
   })
 
   document.querySelectorAll('[data-i18n-content]').forEach((element) => {
     const value = copy[element.dataset.i18nContent]?.[languageIndex]
-    if (value) element.setAttribute('content', value)
+    if (value !== undefined) element.setAttribute('content', value)
   })
-
-  if (menuButton) {
-    const isOpen = menuButton.getAttribute('aria-expanded') === 'true'
-    menuButton.setAttribute('aria-label', copy[isOpen ? 'nav.menuClose' : 'nav.menuOpen'][languageIndex])
-  }
 
   const title = document.querySelector('title[data-i18n]')
   if (title) document.title = copy[title.dataset.i18n]?.[languageIndex] ?? document.title
 
+  if (languageCurrent) languageCurrent.textContent = languageCodes[selectedLanguage]
+  if (languageTrigger) {
+    languageTrigger.setAttribute('aria-label', `${copy['nav.language'][languageIndex]}: ${languageNames[selectedLanguage]}`)
+  }
+  if (languageMenu) languageMenu.setAttribute('aria-label', copy['nav.language'][languageIndex])
+  languageOptions.forEach((option) => {
+    const selected = option.dataset.languageOption === selectedLanguage
+    option.classList.toggle('is-selected', selected)
+    option.setAttribute('aria-selected', String(selected))
+  })
+  if (menuButton) {
+    const menuLabel = menuButton.getAttribute('aria-expanded') === 'true' ? 'nav.menuClose' : 'nav.menuOpen'
+    menuButton.setAttribute('aria-label', copy[menuLabel][languageIndex])
+  }
+
   try {
-    localStorage.setItem('keep-sweating-language', language)
+    localStorage.setItem('keep-sweating-language', selectedLanguage)
   } catch {
     // Language switching still works for this visit when storage is unavailable.
   }
 }
 
-if (languageSelect) {
-  let savedLanguage = 'en'
-  try {
-    savedLanguage = localStorage.getItem('keep-sweating-language') || 'en'
-  } catch {
-    savedLanguage = 'en'
-  }
-  if (!(savedLanguage in languageIndexes)) savedLanguage = 'en'
-  languageSelect.value = savedLanguage
-  translatePage(savedLanguage)
-  languageSelect.addEventListener('change', () => translatePage(languageSelect.value))
+if (languageTrigger && languageMenu) {
+  languageTrigger.addEventListener('click', () => {
+    const opening = languageMenu.hidden
+    languageMenu.hidden = !opening
+    languageTrigger.setAttribute('aria-expanded', String(opening))
+    if (opening) languageOptions.find((option) => option.dataset.languageOption === currentLanguage)?.focus()
+  })
+
+  languageOptions.forEach((option, index) => {
+    option.addEventListener('click', () => {
+      setLanguage(option.dataset.languageOption)
+      closeLanguageMenu(true)
+    })
+    option.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault()
+        closeLanguageMenu(true)
+        return
+      }
+      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') return
+      event.preventDefault()
+      const direction = event.key === 'ArrowDown' ? 1 : -1
+      languageOptions[(index + direction + languageOptions.length) % languageOptions.length].focus()
+    })
+  })
+
+  document.addEventListener('click', (event) => {
+    if (!languagePicker?.contains(event.target)) closeLanguageMenu()
+  })
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !languageMenu.hidden) closeLanguageMenu(true)
+  })
 }
+
+let savedLanguage = 'en'
+try {
+  savedLanguage = localStorage.getItem('keep-sweating-language') || 'en'
+} catch {
+  savedLanguage = 'en'
+}
+setLanguage(savedLanguage)
 
 if (menuButton && navigation) {
   menuButton.addEventListener('click', () => {

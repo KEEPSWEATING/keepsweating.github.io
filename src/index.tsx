@@ -20,7 +20,19 @@ app.get('/', (c) => {
           <a href="#features" data-i18n="nav.members">For Members</a>
           <a href="#gym" data-i18n="nav.owners">For Gyms</a>
           <a href="#faq" data-i18n="nav.faq">FAQ</a>
-          <label class="language-picker" for="language-select"><span class="visually-hidden" data-i18n="nav.language">Language</span><select id="language-select" aria-label="Choose language" data-i18n-aria="nav.language"><option value="en">English</option><option value="zh">中文</option><option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ko">한국어</option><option value="ja">日本語</option></select></label>
+          <div class="language-picker" id="language-picker">
+            <button class="language-trigger" id="language-trigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="language-menu" aria-label="Language: English" data-i18n-aria="nav.language"><svg class="language-icon" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.5"/><path d="M2.7 10h14.6M10 2.5c2 2.1 3 4.6 3 7.5s-1 5.4-3 7.5c-2-2.1-3-4.6-3-7.5s1-5.4 3-7.5z"/></svg><span class="language-current" id="language-current">EN</span><svg class="language-chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3 3.5-3" /></svg></button>
+            <div class="language-menu" id="language-menu" role="listbox" aria-label="Language options" data-i18n-aria="nav.language" hidden>
+              <button type="button" class="language-option is-selected" role="option" data-language-option="en" aria-selected="true"><span>English</span><small>EN</small></button>
+              <button type="button" class="language-option" role="option" data-language-option="zh" aria-selected="false"><span>中文</span><small>ZH</small></button>
+              <button type="button" class="language-option" role="option" data-language-option="es" aria-selected="false"><span>Español</span><small>ES</small></button>
+              <button type="button" class="language-option" role="option" data-language-option="pt" aria-selected="false"><span>Português</span><small>PT</small></button>
+              <button type="button" class="language-option" role="option" data-language-option="de" aria-selected="false"><span>Deutsch</span><small>DE</small></button>
+              <button type="button" class="language-option" role="option" data-language-option="fr" aria-selected="false"><span>Français</span><small>FR</small></button>
+              <button type="button" class="language-option" role="option" data-language-option="ko" aria-selected="false"><span>한국어</span><small>KO</small></button>
+              <button type="button" class="language-option" role="option" data-language-option="ja" aria-selected="false"><span>日本語</span><small>JA</small></button>
+            </div>
+          </div>
           <a class="nav-cta" href="#contact"><span data-i18n="nav.contact">Partner with us</span> <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
@@ -108,7 +120,7 @@ app.get('/', (c) => {
       </main>
 
       <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">KEEP<span>SWEATING</span></span></a><p data-i18n="footer.tagline">Make every gym a better place to train.</p><div class="footer-bottom"><span data-i18n="footer.copyright">© 2026 KEEP SWEATING. ALL RIGHTS RESERVED.</span><a href="mailto:hello@keepsweating.kr" data-i18n="footer.contact">CONTACT ↗</a><a href="#top" data-i18n="footer.top">BACK TO TOP ↑</a></div></footer>
-      <script src="/static/app.js" defer></script>
+      <script src="/static/app.js?v=20261207-3" defer></script>
     </>
   )
 })
