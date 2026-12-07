@@ -105,4 +105,12 @@ p{max-width:68ch;text-wrap:pretty}
 html[lang="zh-CN"] h1,html[lang="zh-CN"] h2,html[lang="zh-CN"] h3,html[lang="zh-CN"] p,html[lang="zh-CN"] summary,html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3,html[lang="ja"] p,html[lang="ja"] summary{word-break:normal;overflow-wrap:anywhere}
 html[lang="zh-CN"] p,html[lang="ja"] p{line-break:strict}
 @media(max-width:680px){.language-picker{width:100%;margin-top:12px;display:block}.language-trigger{width:100%;min-height:46px;justify-content:space-between;font-size:14px}.language-menu{top:calc(100% + 7px);left:0;right:0;width:100%}}
+/* Apply the same readable rhythm to every locale. Each translated sentence stays a block. */
+.sentence{display:block;text-wrap:pretty;line-height:inherit}
+.eyebrow,.section-kicker,.visual-label,.hero-card-top,.live-tag,.hero-card-bottom,.screenshot-tag,.feature-number,.steps article>span,.hero-index,.hero-side-label,.scroll-cue,.gym-bottom-note,.footer-bottom,.map-side-note,.owner-shot figcaption span,.member-live-screens figcaption,.intro-stamp,.language-current{font-size:12px}
+.language-option small{font-size:11px}
+.site-footer>.footer-bottom{line-height:1.8}
+.hero-index,.hero-side-label,.scroll-cue,.feature-number,.steps article>span,.gym-bottom-note,.footer-bottom,.map-side-note,.owner-shot figcaption span,.member-live-screens figcaption,.map-points span,.owner-shot figcaption b,.brand-name span,.footer-brand .brand-name span{font-size:12px}
+.language-current{font-size:12px}.language-option small{font-size:12px}
+@media(max-width:680px){.hero-index,.hero-side-label,.scroll-cue,.feature-number,.steps article>span,.gym-bottom-note,.footer-bottom,.map-side-note,.owner-shot figcaption span,.member-live-screens figcaption,.map-points span,.owner-shot figcaption b,.brand-name span,.footer-brand .brand-name span,.language-option small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
