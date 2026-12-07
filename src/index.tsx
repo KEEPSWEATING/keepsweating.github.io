@@ -10,7 +10,7 @@ app.get('/', (c) => {
     <>
       <header class="site-header">
         <a class="brand" href="#top" aria-label="KEEP SWEATING home" data-i18n-aria="brand.home">
-          <span class="brand-mark" aria-hidden="true">K</span>
+          <img class="brand-logo" src="/static/keep-sweating-logo.jpg" alt="" aria-hidden="true" />
           <span class="brand-name">KEEP<span>SWEATING</span></span>
         </a>
         <button class="menu-toggle" aria-label="Open menu" data-i18n-aria="nav.menuOpen" aria-expanded="false" aria-controls="primary-navigation">
@@ -29,8 +29,8 @@ app.get('/', (c) => {
               <button type="button" class="language-option" role="option" data-language-option="pt" aria-selected="false"><span>Português</span><small>PT</small></button>
               <button type="button" class="language-option" role="option" data-language-option="de" aria-selected="false"><span>Deutsch</span><small>DE</small></button>
               <button type="button" class="language-option" role="option" data-language-option="fr" aria-selected="false"><span>Français</span><small>FR</small></button>
-              <button type="button" class="language-option" role="option" data-language-option="ko" aria-selected="false"><span>한국어</span><small>KO</small></button>
               <button type="button" class="language-option" role="option" data-language-option="ja" aria-selected="false"><span>日本語</span><small>JA</small></button>
+              <button type="button" class="language-option" role="option" data-language-option="ko" aria-selected="false"><span>한국어</span><small>KO</small></button>
             </div>
           </div>
           <a class="nav-cta" href="#contact"><span data-i18n="nav.contact">Partner with us</span> <span aria-hidden="true">↗</span></a>
@@ -119,8 +119,8 @@ app.get('/', (c) => {
         <section id="contact" class="final-cta" aria-labelledby="cta-title"><div class="cta-noise" aria-hidden="true"></div><p class="section-kicker" data-i18n="cta.kicker">LET'S KEEP SWEATING</p><h2 id="cta-title"><span class="heading-first-line" data-i18n="cta.titleOne">Your next level</span><br /><span data-i18n="cta.titleTwo">starts together.</span></h2><p><span class="sentence" data-i18n="cta.copyOne">A better training experience for every member.</span><span class="sentence" data-i18n="cta.copyTwo">Sustainable growth for every gym.</span></p><a class="button button-dark" href="mailto:hello@keepsweating.kr?subject=KEEP%20SWEATING%20Partnership%20Inquiry"><span data-i18n="cta.button">Bring KEEP SWEATING to your gym</span> <span aria-hidden="true">↗</span></a><div class="cta-orbit orbit-a"></div><div class="cta-orbit orbit-b"></div></section>
       </main>
 
-      <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark" aria-hidden="true">K</span><span class="brand-name">KEEP<span>SWEATING</span></span></a><p data-i18n="footer.tagline">Make every gym a better place to train.</p><div class="footer-bottom"><span data-i18n="footer.copyright">© 2026 KEEP SWEATING · ALL RIGHTS RESERVED</span><a href="mailto:hello@keepsweating.kr" data-i18n="footer.contact">CONTACT ↗</a><a href="#top" data-i18n="footer.top">BACK TO TOP ↑</a></div></footer>
-      <script src="/static/app.js?v=20261207-5" defer></script>
+      <footer class="site-footer"><a class="brand footer-brand" href="#top" aria-label="KEEP SWEATING home" data-i18n-aria="brand.home"><img class="brand-logo" src="/static/keep-sweating-logo.jpg" alt="" aria-hidden="true" /><span class="brand-name">KEEP<span>SWEATING</span></span></a><p data-i18n="footer.tagline">Make every gym a better place to train.</p><div class="footer-bottom"><span data-i18n="footer.copyright">© 2026 KEEP SWEATING · ALL RIGHTS RESERVED</span><a href="mailto:hello@keepsweating.kr" data-i18n="footer.contact">CONTACT ↗</a><a href="#top" data-i18n="footer.top">BACK TO TOP ↑</a></div></footer>
+      <script src="/static/app.js?v=20261207-6" defer></script>
     </>
   )
 })
