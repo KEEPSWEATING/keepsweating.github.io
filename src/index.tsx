@@ -10,7 +10,7 @@ app.get('/', (c) => {
     <>
       <header class="site-header">
         <a class="brand" href="#top" aria-label="KEEP SWEATING home" data-i18n-aria="brand.home">
-          <img class="brand-logo" src="/static/keep-sweating-logo.jpg?v=20261212-8" alt="" aria-hidden="true" />
+          <img class="brand-logo" src="/static/keep-sweating-logo.png?v=20261213-10" alt="" aria-hidden="true" />
           <span class="brand-name">KEEP<span>SWEATING</span></span>
         </a>
         <button class="menu-toggle" aria-label="Open menu" data-i18n-aria="nav.menuOpen" aria-expanded="false" aria-controls="primary-navigation">
@@ -43,10 +43,10 @@ app.get('/', (c) => {
           <div class="hero-shade"></div>
           <div class="hero-content">
             <p class="eyebrow"><span class="status-dot"></span> <span data-i18n="hero.eyebrow">YOUR GYM · YOUR NEXT LEVEL</span></p>
-            <h1 id="hero-title"><span data-i18n="hero.titleOne">Train smarter.</span><br /><span class="lime-dot" data-i18n="hero.titleTwo">Move stronger.</span></h1>
+            <h1 id="hero-title"><span data-i18n="hero.titleOne">Train smarter.</span><br /><span class="accent-text" data-i18n="hero.titleTwo">Move stronger.</span></h1>
             <p class="hero-copy"><span class="sentence" data-i18n="hero.copyOne">Training logs, routines, and live gym insights—all in one place.</span><span class="sentence" data-i18n="hero.copyTwo">A fitness app built around your gym.</span></p>
             <div class="hero-actions">
-              <a class="button button-lime" href="#features"><span data-i18n="hero.memberButton">Explore the member experience</span> <span aria-hidden="true">↗</span></a>
+              <a class="button button-accent" href="#features"><span data-i18n="hero.memberButton">Explore the member experience</span> <span aria-hidden="true">↗</span></a>
               <a class="text-link" href="#gym"><span data-i18n="hero.gymButton">Bring it to your gym</span> <span aria-hidden="true">→</span></a>
             </div>
           </div>
@@ -57,7 +57,7 @@ app.get('/', (c) => {
             <strong data-i18n="hero.cardWorkout">Lower body · Strength</strong>
             <div class="hero-card-bottom"><span data-i18n="hero.exerciseCount">4 exercises</span><span data-i18n="hero.duration">About 48 min</span><span class="card-arrow">↗</span></div>
           </div>
-          <div class="scroll-cue"><span></span> <span data-i18n="hero.scroll">SCROLL TO EXPLORE</span></div>
+          <div class="scroll-cue"><span class="scroll-cue-line" aria-hidden="true"></span><span class="scroll-cue-label" data-i18n="hero.scroll">SCROLL TO EXPLORE</span></div>
         </section>
 
         <section class="intro section-wrap" aria-label="About the service" data-i18n-aria="intro.aria">
@@ -105,7 +105,7 @@ app.get('/', (c) => {
         </section>
 
         <section id="gym" class="gym-section" aria-labelledby="gym-title">
-          <div class="gym-owner-intro"><p class="section-kicker" data-i18n="owners.kicker">FOR GYM OWNERS · THE OPERATIONS TOOLKIT</p><h2 id="gym-title"><span class="heading-first-line" data-i18n="owners.titleOne">Run your gym</span><br /><span data-i18n="owners.titleTwo">with real insight.</span></h2><p><span class="sentence" data-i18n="owners.copyOne">Manage members, memberships, revenue, and equipment in one place.</span><span class="sentence" data-i18n="owners.copyTwo">Make smarter decisions with real member activity—not guesswork.</span></p><a class="button button-lime" href="#contact"><span data-i18n="owners.button">Talk to our team</span> <span aria-hidden="true">↗</span></a></div>
+          <div class="gym-owner-intro"><p class="section-kicker" data-i18n="owners.kicker">FOR GYM OWNERS · THE OPERATIONS TOOLKIT</p><h2 id="gym-title"><span class="heading-first-line" data-i18n="owners.titleOne">Run your gym</span><br /><span data-i18n="owners.titleTwo">with real insight.</span></h2><p><span class="sentence" data-i18n="owners.copyOne">Manage members, memberships, revenue, and equipment in one place.</span><span class="sentence" data-i18n="owners.copyTwo">Make smarter decisions with real member activity—not guesswork.</span></p><a class="button button-accent" href="#contact"><span data-i18n="owners.button">Talk to our team</span> <span aria-hidden="true">↗</span></a></div>
           <div class="gym-owner-gallery" aria-label="GYM management dashboard screenshots" data-i18n-aria="owners.galleryAria">
             <figure class="owner-shot owner-shot-dashboard"><img src="/static/screenshots/gym-operations-console.png" alt="Live operations dashboard for occupancy, equipment activity, and retention" data-i18n-aria="owners.altDashboard" loading="lazy" decoding="async" /><figcaption><span data-i18n="owners.tagOperations">01 / OPERATIONS</span><b data-i18n="owners.captionOperations">A live view of your gym</b></figcaption></figure>
             <figure class="owner-shot"><img src="/static/screenshots/gym-members.png" alt="Member status, attendance, renewals, and payment management" data-i18n-aria="owners.altMembers" loading="lazy" decoding="async" /><figcaption><span data-i18n="owners.tagMembers">02 / MEMBERS</span><b data-i18n="owners.captionMembers">Member & attendance management</b></figcaption></figure>
@@ -113,6 +113,14 @@ app.get('/', (c) => {
             <figure class="owner-shot"><img src="/static/screenshots/gym-churn-prevention.png" alt="Member churn risk and retention alerts" data-i18n-aria="owners.altRetention" loading="lazy" decoding="async" /><figcaption><span data-i18n="owners.tagRetention">04 / RETENTION</span><b data-i18n="owners.captionRetention">Spot churn risk early</b></figcaption></figure>
             <figure class="owner-shot owner-shot-equipment"><img src="/static/screenshots/gym-equipment-console.png" alt="Equipment usage, wait times, and workout guide management" data-i18n-aria="owners.altEquipment" loading="lazy" decoding="async" /><figcaption><span data-i18n="owners.tagEquipment">05 / EQUIPMENT INSIGHTS</span><b data-i18n="owners.captionEquipment">Equipment usage data</b></figcaption></figure>
           </div>
+          <section class="gym-pricing" aria-label="Pricing, free first month, and annual savings" data-i18n-aria="owners.pricingAria">
+            <div class="gym-pricing-heading"><p class="section-kicker" data-i18n="owners.pricingKicker">PRICING · BUILT AROUND YOUR GYM</p><h3 data-i18n="owners.pricingTitle">A better fit. A free start.</h3></div>
+            <div class="pricing-grid">
+              <article class="pricing-card pricing-card-featured"><span class="pricing-index" data-i18n="owners.tagStart">01 / FREE FIRST MONTH</span><h4 data-i18n="owners.firstMonthTitle">Your first month is free.</h4><p><span class="sentence" data-i18n="owners.firstMonthCopy">Every monthly or annual plan starts with a free first month from your service start date.</span><span class="sentence" data-i18n="owners.firstMonthCopyTwo">We use that time to tailor the setup to your gym and fix any mismatches.</span></p></article>
+              <article class="pricing-card"><span class="pricing-index" data-i18n="owners.tagCustom">02 / CUSTOM PRICING</span><h4 data-i18n="owners.customPriceTitle">Pricing tailored to your gym.</h4><p><span class="sentence" data-i18n="owners.customPriceCopy">Every gym is different.</span><span class="sentence" data-i18n="owners.customPriceCopyTwo">We set your exact price in consultation, based on member count, equipment inventory, and your needs.</span></p></article>
+              <article class="pricing-card"><span class="pricing-index" data-i18n="owners.tagAnnual">03 / ANNUAL PLAN</span><h4 data-i18n="owners.annualTitle">Save 10% with an annual plan.</h4><p><span class="sentence" data-i18n="owners.annualCopy">The annual subscription is 10% less than the total of 12 monthly payments.</span><span class="sentence" data-i18n="owners.annualCopyTwo">Your first month is still free.</span></p></article>
+            </div>
+          </section>
           <div class="gym-benefits"><div><span>01</span><b data-i18n="owners.benefitOneTitle">See operations at a glance</b><small data-i18n="owners.benefitOneCopy">Visits · attendance · activity</small></div><div><span>02</span><b data-i18n="owners.benefitTwoTitle">Listen through data</b><small data-i18n="owners.benefitTwoCopy">Equipment usage · member feedback</small></div><div><span>03</span><b data-i18n="owners.benefitThreeTitle">Invest with confidence</b><small data-i18n="owners.benefitThreeCopy">Build what members value</small></div></div>
           <div class="gym-bottom-note" data-i18n="owners.bottomNote">BETTER GYM · BETTER COMMUNITY</div>
         </section>
@@ -125,8 +133,8 @@ app.get('/', (c) => {
         <section id="contact" class="final-cta" aria-labelledby="cta-title"><div class="cta-noise" aria-hidden="true"></div><p class="section-kicker" data-i18n="cta.kicker">LET'S KEEP SWEATING</p><h2 id="cta-title"><span class="heading-first-line" data-i18n="cta.titleOne">Your next level</span><br /><span data-i18n="cta.titleTwo">starts together.</span></h2><p><span class="sentence" data-i18n="cta.copyOne">A better training experience for every member.</span><span class="sentence" data-i18n="cta.copyTwo">Sustainable growth for every gym.</span></p><a class="button button-dark" href="mailto:hello@keepsweating.kr?subject=KEEP%20SWEATING%20Partnership%20Inquiry"><span data-i18n="cta.button">Bring KEEP SWEATING to your gym</span> <span aria-hidden="true">↗</span></a><div class="cta-orbit orbit-a"></div><div class="cta-orbit orbit-b"></div></section>
       </main>
 
-      <footer class="site-footer"><a class="brand footer-brand" href="#top" aria-label="KEEP SWEATING home" data-i18n-aria="brand.home"><img class="brand-logo" src="/static/keep-sweating-logo.jpg?v=20261212-8" alt="" aria-hidden="true" /><span class="brand-name">KEEP<span>SWEATING</span></span></a><p data-i18n="footer.tagline">Make every gym a better place to train.</p><div class="footer-bottom"><span data-i18n="footer.copyright">© 2026 KEEP SWEATING · ALL RIGHTS RESERVED</span><a href="mailto:hello@keepsweating.kr" data-i18n="footer.contact">CONTACT ↗</a><a href="#top" data-i18n="footer.top">BACK TO TOP ↑</a></div></footer>
-      <script src="/static/app.js?v=20261212-7" defer></script>
+      <footer class="site-footer"><a class="brand footer-brand" href="#top" aria-label="KEEP SWEATING home" data-i18n-aria="brand.home"><img class="brand-logo" src="/static/keep-sweating-logo.png?v=20261213-10" alt="" aria-hidden="true" /><span class="brand-name">KEEP<span>SWEATING</span></span></a><p data-i18n="footer.tagline">Make every gym a better place to train.</p><div class="footer-bottom"><span data-i18n="footer.copyright">© 2026 KEEP SWEATING · ALL RIGHTS RESERVED</span><a href="mailto:hello@keepsweating.kr" data-i18n="footer.contact">CONTACT ↗</a><a href="#top" data-i18n="footer.top">BACK TO TOP ↑</a></div></footer>
+      <script src="/static/app.js?v=20261213-10" defer></script>
     </>
   )
 })
