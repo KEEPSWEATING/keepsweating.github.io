@@ -115,7 +115,7 @@ html[lang="zh-CN"] p,html[lang="ja"] p{line-break:strict}
 @media(max-width:680px){.hero-index,.hero-side-label,.scroll-cue,.feature-number,.steps article>span,.gym-bottom-note,.footer-bottom,.map-side-note,.owner-shot figcaption span,.member-live-screens figcaption,.map-points span,.owner-shot figcaption b,.brand-name span,.footer-brand .brand-name span,.language-option small{font-size:12px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
 /* Keep the Yin-Yang mark distinct on dark chrome and carry its orange through the UI. */
-.brand-logo{width:52px;height:52px;background:#8c8379;border:3px solid #f5f0e8;box-shadow:0 0 0 2px #ff5a18,0 5px 24px #ff5a1855}
+.brand-logo{width:52px;height:52px;object-fit:contain;background:transparent;border:0;box-shadow:none}
 .footer-brand .brand-logo{width:48px;height:48px}
 .status-dot,.live-tag i,.mini-dot{box-shadow:0 0 14px #ff5a1899}
 .scroll-cue .scroll-cue-line{display:block;flex:none;width:1px;height:27px;background:var(--accent)}
