@@ -739,9 +739,12 @@
 
   <script>
     const imageRoot = location.protocol === "file:" ? "./public/static" : "/static";
+    const assetVersion = "20261215-1";
     document.querySelectorAll("[data-asset]").forEach((image) => {
-      image.src = `${imageRoot}/${image.dataset.asset}`;
+      image.src = `${imageRoot}/${image.dataset.asset}?v=${assetVersion}`;
     });
+    const siteIcon = document.querySelector("#site-icon");
+    if (siteIcon) siteIcon.href = `${imageRoot}/keep-sweating-logo.png?v=${assetVersion}`;
 
     const translations = {
       en: {
