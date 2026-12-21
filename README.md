@@ -38,7 +38,7 @@
 ## 개발 및 배포
 - 빌드: `npm run build`
 - 로컬 개발: `npm run dev`
-- 프로덕션 배포: 이번 변경은 코드 및 프리뷰에 반영; 라이브 배포는 별도 진행
+- 프로덕션 배포: GitHub Pages (`main`) 자동 배포, 현재 `https://keepsweating.fit`에 반영 확인
 
 ## 다음 단계
 - 실제 앱 다운로드 링크와 파트너 GYM 검색 연동
