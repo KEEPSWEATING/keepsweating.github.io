@@ -1,9 +1,47 @@
-import { Hono } from 'hono'
+import { Hono, type Context } from 'hono'
 import { renderer } from './renderer'
+import privacyDocument from './legal/privacy.html?raw'
+import termsDocument from './legal/terms.html?raw'
 
 const app = new Hono()
 
 app.use(renderer)
+
+const legalPage = (title: string, content: string) => `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#211914">
+  <meta name="description" content="${title} for KEEP SWEATING.">
+  <title>${title} — KEEP SWEATING</title>
+  <link rel="icon" type="image/png" href="/static/keep-sweating-logo.png?v=20261215-1">
+  <link rel="stylesheet" href="/static/style.css?v=20261221-3">
+</head>
+<body class="legal-body">
+  <header class="legal-header">
+    <a class="brand footer-brand" href="/" aria-label="KEEP SWEATING home">
+      <img class="brand-logo" src="/static/keep-sweating-logo.png?v=20261215-1" alt="" aria-hidden="true">
+      <span class="brand-name">KEEP<span>SWEATING</span></span>
+    </a>
+    <a class="legal-home-link" href="/">Back to home</a>
+  </header>
+  <main class="legal-shell"><article class="legal-document">${content}</article></main>
+  <footer class="site-footer legal-footer">
+    <nav class="footer-bottom" aria-label="Legal and contact information">
+      <span class="footer-legal-line">© 2026 KEEP SWEATING. All rights reserved. <span class="footer-separator" aria-hidden="true">|</span> <a href="/privacy">Privacy Policy</a> <span class="footer-separator" aria-hidden="true">|</span> <a href="/terms">Terms of Service</a> <span class="footer-separator" aria-hidden="true">|</span> contact <a href="mailto:onederful@keepsweating.fit">onederful@keepsweating.fit</a></span>
+    </nav>
+  </footer>
+</body>
+</html>`
+
+const privacyPage = (c: Context) => c.html(legalPage('Privacy Policy', privacyDocument))
+const termsPage = (c: Context) => c.html(legalPage('Terms of Service', termsDocument))
+
+app.get('/privacy', privacyPage)
+app.get('/privacy/', privacyPage)
+app.get('/terms', termsPage)
+app.get('/terms/', termsPage)
 
 app.get('/', (c) => {
   return c.render(
@@ -133,7 +171,7 @@ app.get('/', (c) => {
         <section id="contact" class="final-cta" aria-labelledby="cta-title"><div class="cta-noise" aria-hidden="true"></div><p class="section-kicker" data-i18n="cta.kicker">LET'S KEEP SWEATING</p><h2 id="cta-title"><span class="heading-first-line" data-i18n="cta.titleOne">Your next level</span><br /><span data-i18n="cta.titleTwo">starts together.</span></h2><p><span class="sentence" data-i18n="cta.copyOne">A better training experience for every member.</span><span class="sentence" data-i18n="cta.copyTwo">Sustainable growth for every gym.</span></p><a class="button button-dark" href="mailto:onederful@keepsweating.fit?subject=KEEP%20SWEATING%20Partnership%20Inquiry"><span data-i18n="cta.button">Bring KEEP SWEATING to your gym</span> <span aria-hidden="true">↗</span></a><p class="company-email"><span data-i18n="contact.emailLabel">Official company email</span><a href="mailto:onederful@keepsweating.fit">onederful@keepsweating.fit</a></p><div class="cta-orbit orbit-a"></div><div class="cta-orbit orbit-b"></div></section>
       </main>
 
-      <footer class="site-footer"><a class="brand footer-brand" href="#top" aria-label="KEEP SWEATING home" data-i18n-aria="brand.home"><img class="brand-logo" src="/static/keep-sweating-logo.png?v=20261215-1" alt="" aria-hidden="true" /><span class="brand-name">KEEP<span>SWEATING</span></span></a><p data-i18n="footer.tagline">Make every gym a better place to train.</p><div class="footer-bottom"><span data-i18n="footer.copyright">© 2026 KEEP SWEATING · ALL RIGHTS RESERVED</span><a href="mailto:onederful@keepsweating.fit" data-i18n="footer.contact">CONTACT ↗</a><a class="footer-email" href="mailto:onederful@keepsweating.fit">onederful@keepsweating.fit</a><a href="#top" data-i18n="footer.top">BACK TO TOP ↑</a></div></footer>
+      <footer class="site-footer"><a class="brand footer-brand" href="#top" aria-label="KEEP SWEATING home" data-i18n-aria="brand.home"><img class="brand-logo" src="/static/keep-sweating-logo.png?v=20261215-1" alt="" aria-hidden="true" /><span class="brand-name">KEEP<span>SWEATING</span></span></a><p data-i18n="footer.tagline">Make every gym a better place to train.</p><nav class="footer-bottom" aria-label="Legal and contact information"><span class="footer-legal-line">© 2026 KEEP SWEATING. All rights reserved. <span class="footer-separator" aria-hidden="true">|</span> <a href="/privacy">Privacy Policy</a> <span class="footer-separator" aria-hidden="true">|</span> <a href="/terms">Terms of Service</a> <span class="footer-separator" aria-hidden="true">|</span> contact <a href="mailto:onederful@keepsweating.fit">onederful@keepsweating.fit</a></span></nav></footer>
       <script src="/static/app.js?v=20261221-2" defer></script>
     </>
   )
